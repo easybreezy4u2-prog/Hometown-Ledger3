@@ -85,5 +85,45 @@ table.cmp td.win:hover { background: #D6EEDF; }
 .stButton > button:hover { transform: translateY(-2px); border-color: #0B6E4F; color: #0B6E4F; }
 .stDownloadButton > button { border-radius: 12px; font-weight: 600; }
 div[data-testid="stMetric"] { background: #fff; border: 1px solid #E6DCC3; border-radius: 14px; padding: 10px 14px; }
+
+/* ---------- readable text across Streamlit's native widgets ---------- */
+:root { color-scheme: light; }
+.stApp, [data-testid="stAppViewContainer"] {
+  color: #14213D !important;
+}
+.stApp .stMarkdown, .stApp .stMarkdown p, .stApp .stMarkdown li,
+.stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stCaptionContainer"],
+.stApp [data-testid="stText"], .stApp label,
+.stApp [data-testid="stWidgetLabel"], .stApp [data-testid="stWidgetLabel"] p,
+.stApp [data-testid="stExpander"] summary,
+.stApp [data-testid="stAlert"] {
+  color: #14213D !important;
+}
+.stApp [data-testid="stCaptionContainer"] *,
+.stApp small, .stApp .stCaption {
+  color: #4B5568 !important;
+}
+.stApp input, .stApp textarea,
+.stApp [data-baseweb="select"] *,
+.stApp [data-baseweb="popover"] *,
+.stApp [data-baseweb="menu"] *,
+.stApp [role="listbox"] *,
+.stApp [role="option"] {
+  color: #14213D !important;
+}
+.stApp input::placeholder, .stApp textarea::placeholder {
+  color: #687386 !important;
+  opacity: 1;
+}
+.stApp [data-testid="stSlider"] [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stSelectSlider"] [data-testid="stMarkdownContainer"] {
+  color: #14213D !important;
+}
+.stApp .stTabs [data-baseweb="tab"] { color: #14213D !important; }
+.stApp .stTabs [data-baseweb="tab"][aria-selected="true"] { color: #FBF7EE !important; }
+.stApp .hero, .stApp .hero p, .stApp .hero span, .stApp .hero .eyebrow,
+.stApp .hero h1, .stApp .hero h1 em { color: #FBF7EE; }
+.stApp .hero .eyebrow, .stApp .hero h1 em { color: #E0A526 !important; }
+
 </style>
 """
