@@ -231,7 +231,7 @@ with tab2:
             if st.button("🎈 Reveal my #1 county", key="reveal"):
                 st.balloons()
                 best = top.iloc[0]
-                st.success(f"**{best['label']}** is your best fit, scoring {best['fit']:.1f} out of 100.")
+                st.success(f"**{best['label']}** is your best fit, scoring {best['fit']:.1f} out of 100.", icon="🏆")
 
             top.insert(0, "Rank", range(1, len(top) + 1))
             show_cols = ["Rank", "county", "state", "fit", "population"] + [f"raw_{k}" for k in KEYS if k != "family" or family_set]
