@@ -388,9 +388,7 @@ with tab4:
                              yaxis=dict(autorange="reversed", title="", tickfont=dict(color="#14213D"), gridcolor="#E6DCC3"),
                              xaxis=dict(title="Fit score points (weight × factor score); the stack adds up to the fit score", tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
                              legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)",
-                             plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13),
-                         xaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
-                         yaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"))
+                             plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fb, **STRETCH)
             st.caption("Each colored piece is how many of the 100 possible points that factor earned.")
         with c2:
