@@ -386,7 +386,7 @@ with tab4:
                                     hovertemplate="%{y}<br>%{x:.1f} points<extra>" + FACTOR_BY_KEY[k]["label"] + "</extra>"))
             fb.update_layout(barmode="stack", height=430, margin=dict(l=10, r=10, t=10, b=10),
                              yaxis=dict(autorange="reversed", title="", tickfont=dict(color="#14213D"), gridcolor="#E6DCC3"),
-                             xaxis=dict(title="Fit score points (weight × factor score); the stack adds up to the fit score", tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                             xaxis=dict(title=dict(text="Fit score points (weight × factor score); the stack adds up to the fit score", font=dict(color="#14213D")), tickfont=dict(color="#14213D"), gridcolor="#E6DCC3"),
                              legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)",
                              plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fb, **STRETCH)
@@ -400,8 +400,8 @@ with tab4:
                          annotation_text="top-10 cutoff", annotation_position="top left")
             fh.update_layout(height=430, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Number of counties",
                              xaxis_title="Fit score (0-100)", bargap=0.05, paper_bgcolor="rgba(0,0,0,0)",
-                             xaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
-                             yaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                             xaxis=dict(tickfont=dict(color="#14213D"), title=dict(font=dict(color="#14213D")), gridcolor="#E6DCC3"),
+                             yaxis=dict(tickfont=dict(color="#14213D"), title=dict(font=dict(color="#14213D")), gridcolor="#E6DCC3"),
                              plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fh, **STRETCH)
             st.caption("Each bar counts counties in a 2.5-point slice of the fit score.")
