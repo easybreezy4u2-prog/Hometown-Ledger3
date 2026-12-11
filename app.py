@@ -343,11 +343,11 @@ with tab3:
                 vals = [r[f"pct_{k}"] for k in used]
                 fig.add_trace(go.Scatterpolar(r=vals + vals[:1], theta=theta + theta[:1], fill="toself", name=r["label"],
                                               line=dict(color=color, width=3), opacity=0.55))
-            fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100], title=dict(text="score (0-100)")),
-                                         bgcolor="rgba(255,255,255,.6)"),
+            fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100], title=dict(text="score (0-100)", font=dict(color="#14213D")), tickfont=dict(color="#14213D"), gridcolor="#D8CFBA"),
+                                         bgcolor="#FFFEFA"),
                               title="Factor scores, 0 (worst county) to 100 (best county)", height=430,
                               margin=dict(t=60, b=20, l=40, r=40), paper_bgcolor="rgba(0,0,0,0)",
-                              legend=dict(orientation="h", y=-0.08), font=dict(family="DM Sans"))
+                              legend=dict(orientation="h", y=-0.08), font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fig, **STRETCH)
 
 # ----------------------------------------------------------------------------- tab 4: charts
@@ -367,10 +367,10 @@ with tab4:
                                        text=scored["label"], marker_line_width=0.3, marker_line_color="#FBF7EE",
                                        hovertemplate="%{text}<br>Fit score %{z:.1f}<extra></extra>",
                                        colorscale=["#F6E7C1", "#E0A526", "#7DB48C", "#0B6E4F", "#0A3D5C"],
-                                       colorbar=dict(title="Fit score<br>(0-100)", thickness=14, len=0.7)))
+                                       colorbar=dict(title="Fit score<br>(0-100)", thickness=14, len=0.7, tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"))))
             fm.update_geos(scope="usa", bgcolor="rgba(0,0,0,0)", showlakes=False)
             fm.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=520, paper_bgcolor="rgba(0,0,0,0)",
-                             font=dict(family="DM Sans"))
+                             font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fm, **STRETCH)
             st.caption(f"{len(scored):,} scored counties are colored. Tan = a county in the table with no score "
                        "(a weighted factor is blank) or a county that is not in the table.")
@@ -385,10 +385,12 @@ with tab4:
                                     name=f"{FACTOR_BY_KEY[k]['icon']} {FACTOR_BY_KEY[k]['label']}",
                                     hovertemplate="%{y}<br>%{x:.1f} points<extra>" + FACTOR_BY_KEY[k]["label"] + "</extra>"))
             fb.update_layout(barmode="stack", height=430, margin=dict(l=10, r=10, t=10, b=10),
-                             yaxis=dict(autorange="reversed", title=""),
-                             xaxis=dict(title="Fit score points (weight × factor score); the stack adds up to the fit score"),
+                             yaxis=dict(autorange="reversed", title="", tickfont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                             xaxis=dict(title="Fit score points (weight × factor score); the stack adds up to the fit score", tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
                              legend=dict(orientation="h", y=-0.25), paper_bgcolor="rgba(0,0,0,0)",
-                             plot_bgcolor="rgba(255,255,255,.55)", font=dict(family="DM Sans"))
+                             plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13),
+                         xaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                         yaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"))
             st.plotly_chart(fb, **STRETCH)
             st.caption("Each colored piece is how many of the 100 possible points that factor earned.")
         with c2:
@@ -400,7 +402,9 @@ with tab4:
                          annotation_text="top-10 cutoff", annotation_position="top left")
             fh.update_layout(height=430, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Number of counties",
                              xaxis_title="Fit score (0-100)", bargap=0.05, paper_bgcolor="rgba(0,0,0,0)",
-                             plot_bgcolor="rgba(255,255,255,.55)", font=dict(family="DM Sans"))
+                             xaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                             yaxis=dict(tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"), gridcolor="#E6DCC3"),
+                             plot_bgcolor="#FFFEFA", font=dict(family="DM Sans", color="#14213D", size=13))
             st.plotly_chart(fh, **STRETCH)
             st.caption("Each bar counts counties in a 2.5-point slice of the fit score.")
 
@@ -420,7 +424,7 @@ with tab4:
                         log_x=(kx == "pace"), log_y=(ky == "pace"))
         fs.update_traces(marker=dict(line=dict(width=0.4, color="#14213D"), opacity=0.8))
         fs.update_layout(height=470, margin=dict(l=10, r=10, t=10, b=10), paper_bgcolor="rgba(0,0,0,0)",
-                         plot_bgcolor="rgba(255,255,255,.55)", font=dict(family="DM Sans"))
+                         plot_bgcolor="rgba(255,255,255,.55)", font=dict(family="DM Sans", color="#14213D", size=13))
         st.plotly_chart(fs, **STRETCH)
         st.caption("Each dot is a scored county; bigger dot = more people; color = your fit score.")
 
