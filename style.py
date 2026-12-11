@@ -159,5 +159,45 @@ div[data-testid="stMetric"] { background: #fff; border: 1px solid #E6DCC3; borde
   border-color: #0B6E4F !important;
 }
 
+
+/* ---------- family county selector and #1 reveal contrast ---------- */
+/* Keep the family-county select control readable in its closed and open states. */
+.stApp [data-testid="stSelectbox"] label,
+.stApp [data-testid="stSelectbox"] label *,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"],
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] *,
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] input,
+.stApp [data-testid="stSelectbox"] [role="combobox"] {
+  color: #14213D !important;
+  -webkit-text-fill-color: #14213D !important;
+}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div {
+  background-color: #FFFFFF !important;
+}
+.stApp [data-baseweb="popover"] [role="option"],
+.stApp [data-baseweb="popover"] [role="option"] *,
+.stApp [data-baseweb="menu"] li,
+.stApp [data-baseweb="menu"] li * {
+  color: #14213D !important;
+  background-color: #FFFFFF !important;
+}
+.stApp [data-baseweb="popover"] [role="option"]:hover,
+.stApp [data-baseweb="menu"] li:hover {
+  background-color: #F1EAD7 !important;
+}
+/* The Reveal #1 result is rendered as a Streamlit success alert. */
+.stApp [data-testid="stAlert"][data-testid="stAlert"],
+.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stAlert"] strong {
+  color: #14213D !important;
+  -webkit-text-fill-color: #14213D !important;
+}
+.stApp [data-testid="stAlert"] {
+  background-color: #E6F4EC !important;
+  border: 1px solid #0B6E4F !important;
+}
+
 </style>
 """
