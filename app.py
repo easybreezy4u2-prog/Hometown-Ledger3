@@ -30,7 +30,7 @@ COLORS = style.FACTOR_COLORS
 # ----------------------------------------------------------------------------- data
 @st.cache_data
 def load_counties():
-    df = pd.read_csv(os.path.join(HERE, "data", "counties.csv"), dtype={"fips": str})
+    df = pd.read_csv(os.path.join(HERE, "counties.csv"), dtype={"fips": str})
     df["fips"] = df["fips"].str.zfill(5)                      # keep leading zeros
     df["label"] = df["county"] + ", " + df["state"]
     dup = df["label"].duplicated(keep=False)
@@ -40,7 +40,7 @@ def load_counties():
 
 @st.cache_data
 def load_shapes():
-    with open(os.path.join(HERE, "data", "county_shapes.geojson"), encoding="utf-8") as fh:
+    with open(os.path.join(HERE, "county_shapes.geojson"), encoding="utf-8") as fh:
         return json.load(fh)
 
 
