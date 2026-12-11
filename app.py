@@ -367,7 +367,7 @@ with tab4:
                                        text=scored["label"], marker_line_width=0.3, marker_line_color="#FBF7EE",
                                        hovertemplate="%{text}<br>Fit score %{z:.1f}<extra></extra>",
                                        colorscale=["#F6E7C1", "#E0A526", "#7DB48C", "#0B6E4F", "#0A3D5C"],
-                                       colorbar=dict(title="Fit score<br>(0-100)", thickness=14, len=0.7, tickfont=dict(color="#14213D"), titlefont=dict(color="#14213D"))))
+                                       colorbar=dict(title=dict(text="Fit score<br>(0-100)", font=dict(color="#14213D")), thickness=14, len=0.7, tickfont=dict(color="#14213D"))))
             fm.update_geos(scope="usa", bgcolor="rgba(0,0,0,0)", showlakes=False)
             fm.update_layout(margin=dict(l=0, r=0, t=10, b=0), height=520, paper_bgcolor="rgba(0,0,0,0)",
                              font=dict(family="DM Sans", color="#14213D", size=13))
