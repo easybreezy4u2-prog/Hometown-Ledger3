@@ -200,6 +200,21 @@ div[data-testid="stMetric"] { background: #fff; border: 1px solid #E6DCC3; borde
 }
 
 
+
+/* ---------- #1 county reveal: pale success panel with strong text contrast ---------- */
+.stApp [data-testid="stAlert"][data-baseweb="notification"] {
+  background: #E6F4EC !important;
+  border: 1px solid #7DB48C !important;
+}
+.stApp [data-testid="stAlert"][data-baseweb="notification"] *,
+.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stAlert"] p,
+.stApp [data-testid="stAlert"] strong {
+  color: #14213D !important;
+  -webkit-text-fill-color: #14213D !important;
+  opacity: 1 !important;
+}
+
 /* ---------- unified contrast and component states ---------- */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color:#FBF7EE !important; color:#14213D !important; }
 .stApp p, .stApp li, .stApp label, .stApp [data-testid="stWidgetLabel"],
