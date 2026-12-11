@@ -125,5 +125,39 @@ div[data-testid="stMetric"] { background: #fff; border: 1px solid #E6DCC3; borde
 .stApp .hero h1, .stApp .hero h1 em { color: #FBF7EE; }
 .stApp .hero .eyebrow, .stApp .hero h1 em { color: #E0A526 !important; }
 
+
+/* ---------- fix labels on tabs and preset buttons ---------- */
+/* Streamlit renders tab/button labels inside nested paragraph/span elements,
+   so color the descendants as well as the clickable element. */
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"],
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"] *,
+.stApp div[data-testid="stTabs"] [role="tab"],
+.stApp div[data-testid="stTabs"] [role="tab"] * {
+  color: #14213D !important;
+}
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"],
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] *,
+.stApp div[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+.stApp div[data-testid="stTabs"] [role="tab"][aria-selected="true"] * {
+  color: #FBF7EE !important;
+}
+/* Preset buttons: readable dark text on a light paper surface. */
+.stApp [data-testid="stButton"] button,
+.stApp [data-testid="stButton"] button *,
+.stApp [data-testid="stDownloadButton"] button,
+.stApp [data-testid="stDownloadButton"] button * {
+  color: #14213D !important;
+}
+.stApp [data-testid="stButton"] button,
+.stApp [data-testid="stDownloadButton"] button {
+  background: #F1EAD7 !important;
+  border-color: #14213D !important;
+}
+.stApp [data-testid="stButton"] button:hover,
+.stApp [data-testid="stDownloadButton"] button:hover {
+  background: #E6DCC3 !important;
+  border-color: #0B6E4F !important;
+}
+
 </style>
 """
