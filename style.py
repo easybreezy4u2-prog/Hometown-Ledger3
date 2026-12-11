@@ -199,5 +199,50 @@ div[data-testid="stMetric"] { background: #fff; border: 1px solid #E6DCC3; borde
   border: 1px solid #0B6E4F !important;
 }
 
+
+/* ---------- unified contrast and component states ---------- */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] { background-color:#FBF7EE !important; color:#14213D !important; }
+.stApp p, .stApp li, .stApp label, .stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] *, .stApp [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stMarkdownContainer"] * { color:#14213D; }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] *,
+.stApp small, .stApp .small { color:#536078 !important; }
+.stApp input, .stApp textarea, .stApp [data-baseweb="select"] > div,
+.stApp [data-baseweb="select"] input, .stApp [data-baseweb="tag"],
+.stApp [data-testid="stSelectbox"] [role="combobox"],
+.stApp [data-testid="stMultiSelect"] [role="combobox"] {
+ color:#14213D !important; -webkit-text-fill-color:#14213D !important; background-color:#FFFFFF !important;
+}
+.stApp input::placeholder, .stApp textarea::placeholder { color:#687386 !important; opacity:1 !important; }
+.stApp [data-baseweb="popover"], .stApp [data-baseweb="menu"],
+.stApp [role="listbox"], .stApp [role="option"] { color:#14213D !important; background:#FFFFFF !important; }
+.stApp [role="option"] * { color:#14213D !important; }
+.stApp [role="option"]:hover, .stApp [role="option"][aria-selected="true"] { background:#F1EAD7 !important; }
+.stApp [data-testid="stCheckbox"] label, .stApp [data-testid="stRadio"] label,
+.stApp [data-testid="stToggle"] label { color:#14213D !important; }
+.stApp [data-testid="stTabs"] [role="tab"] *, .stApp [data-testid="stTabs"] button[data-baseweb="tab"] * { color:#14213D !important; }
+.stApp [data-testid="stTabs"] [role="tab"][aria-selected="true"] *,
+.stApp [data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] * { color:#FBF7EE !important; }
+.stApp [data-testid="stButton"] button, .stApp [data-testid="stDownloadButton"] button {
+ background:#F1EAD7 !important; color:#14213D !important; border:1px solid #A99C80 !important;
+}
+.stApp [data-testid="stButton"] button *, .stApp [data-testid="stDownloadButton"] button * { color:#14213D !important; }
+.stApp [data-testid="stButton"] button:hover, .stApp [data-testid="stDownloadButton"] button:hover {
+ background:#E6DCC3 !important; border-color:#0B6E4F !important;
+}
+.stApp [data-testid="stAlert"] { color:#14213D !important; border-radius:12px !important; }
+.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+.stApp [data-testid="stAlert"] [data-testid="stMarkdownContainer"] *,
+.stApp [data-testid="stAlert"] p, .stApp [data-testid="stAlert"] strong {
+ color:#14213D !important; -webkit-text-fill-color:#14213D !important;
+}
+.stApp [data-testid="stDataFrame"], .stApp [data-testid="stTable"] { color:#14213D !important; }
+.stApp .hero, .stApp .hero p, .stApp .hero span { color:#FBF7EE !important; }
+.stApp .hero .eyebrow, .stApp .hero h1 em { color:#E0A526 !important; }
+.stApp .hero h1 { color:#FBF7EE !important; }
+.stApp .card, .stApp .pod, .stApp .pod .name, .stApp table.cmp td, .stApp .callout { color:#14213D !important; }
+.stApp .pod .score { color:#0B6E4F !important; }
+.stApp .pod .st, .stApp table.cmp td .sub { color:#536078 !important; }
+
 </style>
 """
