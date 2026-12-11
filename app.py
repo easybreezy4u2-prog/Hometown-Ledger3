@@ -339,17 +339,27 @@ with tab3:
                  f'It wins {wl} of the {len(active)} factors you weighted.</div>')
 
         if len(used) >= 3:
-            theta = [f"{FACTOR_BY_KEY[k]['icon']} {FACTOR_BY_KEY[k]['label']}" for k in used]
+            factor_labels = [f"{FACTOR_BY_KEY[k]['icon']} {FACTOR_BY_KEY[k]['label']}" for k in used]
             fig = go.Figure()
-            for r, color in ((A, style.EMERALD), (B, style.CORAL)):
-                vals = [r[f"pct_{k}"] for k in used]
-                fig.add_trace(go.Scatterpolar(r=vals + vals[:1], theta=theta + theta[:1], fill="toself", name=r["label"],
-                                              line=dict(color=color, width=3), opacity=0.55))
-            fig.update_layout(polar=dict(radialaxis=dict(range=[0, 100], title=dict(text="score (0-100)", font=dict(color="#14213D")), tickfont=dict(color="#14213D"), gridcolor="#D8CFBA"),
-                                         bgcolor="#FFFEFA"),
-                              title="Factor scores, 0 (worst county) to 100 (best county)", height=430,
-                              margin=dict(t=60, b=20, l=40, r=40), paper_bgcolor="rgba(0,0,0,0)",
-                              legend=dict(orientation="h", y=-0.08), font=dict(family="DM Sans", color="#14213D", size=13))
+            for county, color in ((A, style.EMERALD), (B, style.CORAL)):
+                vals = [county[f"pct_{k}"] for k in used]
+                fig.add_trace(go.Bar(
+                    y=factor_labels, x=vals, orientation="h", name=county["label"],
+                    marker_color=color, text=[f"{v:.0f}" for v in vals],
+                    textposition="auto", insidetextfont=dict(color="#FFFFFF"),
+                    hovertemplate="%{y}<br>%{x:.1f} / 100<extra>" + county["label"] + "</extra>"
+                ))
+            fig.update_layout(
+                title=dict(text="Factor scores by county (0 = lowest, 100 = highest)", font=dict(color="#14213D", size=17)),
+                barmode="group", height=max(390, 58 * len(used) + 120),
+                margin=dict(t=65, b=35, l=12, r=25),
+                xaxis=dict(range=[0, 105], title=dict(text="Factor score (0–100)", font=dict(color="#14213D")),
+                           tickfont=dict(color="#14213D"), gridcolor="#E6DCC3", zeroline=False),
+                yaxis=dict(autorange="reversed", tickfont=dict(color="#14213D", size=13), gridcolor="rgba(0,0,0,0)"),
+                legend=dict(orientation="h", y=1.08, x=0, font=dict(color="#14213D", size=12)),
+                paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#FFFEFA",
+                font=dict(family="DM Sans", color="#14213D", size=13)
+            )
             st.plotly_chart(fig, **STRETCH)
 
 # ----------------------------------------------------------------------------- tab 4: charts
